@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "cobraxmenu",
+  "version": "1.0.0",
+  "name": "Cobrax Menu",
+  "description": "Menue mit An/Aus-Knoepfen und Geld-Funktionen fuer DonutSMP",
+  "environment": "client",
+  "entrypoints": { "client": ["de.cobrax.menu.CobraxMenu"] },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
