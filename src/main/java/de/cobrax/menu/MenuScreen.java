@@ -1,5 +1,6 @@
 package de.cobrax.menu;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -25,10 +26,8 @@ public class MenuScreen extends Screen {
         toggle(left, top + 72, "Top-Zahler", () -> Config.topPayers, () -> Config.topPayers = !Config.topPayers);
         toggle(left, top + 96, "Kleines ausblenden", () -> Config.hideSmall, () -> Config.hideSmall = !Config.hideSmall);
 
-        action(right, top, () -> "Animation testen", button -> {
-            onClose();
-            MoneyAnimation.play(new MoneyParser.Payment("Testspieler", 2_500_000, "$2.5M"));
-        });
+        action(right, top, () -> "Animationen testen...",
+                button -> Minecraft.getInstance().setScreen(new TestScreen()));
         action(right, top + 24, () -> "Zähler zurücksetzen", button -> Earnings.reset());
         action(right, top + 48, () -> "Ziel: " + Earnings.format(Config.GOALS[Config.goalIndex]), button -> {
             Config.goalIndex = (Config.goalIndex + 1) % Config.GOALS.length;

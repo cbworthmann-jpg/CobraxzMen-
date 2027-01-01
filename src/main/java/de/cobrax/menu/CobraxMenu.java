@@ -11,6 +11,23 @@ import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public class CobraxMenu implements ClientModInitializer {
+    private MoneyParser.Payment last;
+    private boolean lastOverlay;
+    private long lastTime;
+
+    // Dieselbe Zahlung kann im Chat UND ueber der Hotbar stehen: nur einmal zaehlen
+    private boolean isDuplicate(MoneyParser.Payment p, boolean overlay) {
+        long now = System.currentTimeMillis();
+        if (p.equals(last) && overlay != lastOverlay && now - lastTime < 1500) {
+            last = null;
+            return true;
+        }
+        last = p;
+        lastOverlay = overlay;
+        lastTime = now;
+        return false;
+    }
+
     @Override
     public void onInitializeClient() {
         Config.load();
@@ -28,7 +45,7 @@ public class CobraxMenu implements ClientModInitializer {
         ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> {
             MoneyParser.Payment p = MoneyParser.parse(message.getString());
             if (p == null) return true;
-            if (!overlay) { // Action-Bar nicht zaehlen, sonst doppelt
+            if (!isDuplicate(p, overlay)) {
                 Earnings.add(p.player(), p.amount());
                 if (Config.moneyAnimation && p.amount() >= MoneyParser.MINIMUM) {
                     MoneyAnimation.play(p);
