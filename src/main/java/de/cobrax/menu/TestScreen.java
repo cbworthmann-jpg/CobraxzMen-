@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 /** Ein Test-Knopf fuer jede Animation. */
 public class TestScreen extends Screen {
     public TestScreen() {
-        super(Component.literal("Animationen testen"));
+        super(Component.literal("Test Animations"));
     }
 
     @Override
@@ -21,11 +21,11 @@ public class TestScreen extends Screen {
             int y = top + (i / 2) * 24;
             addRenderableWidget(Button.builder(Component.literal(MoneyAnimation.RANGE[i]), button -> {
                 onClose();
-                MoneyAnimation.play(new MoneyParser.Payment("Testspieler", amount, Earnings.format(amount)));
+                MoneyAnimation.play(new MoneyParser.Payment("TestPlayer", amount, Earnings.format(amount)));
             }).bounds(x, y, 150, 20).build());
         }
 
-        addRenderableWidget(Button.builder(Component.literal("Zurück"),
+        addRenderableWidget(Button.builder(Component.literal("Back"),
                         button -> Minecraft.getInstance().setScreen(new MenuScreen()))
                 .bounds(width / 2 - 75, top + 126, 150, 20).build());
     }

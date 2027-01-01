@@ -20,6 +20,7 @@ public final class Config {
     public static boolean goalBar = true;
     public static boolean topPayers = true;
     public static boolean hideSmall = false;
+    public static boolean history = true;
     public static int goalIndex = 1;
     public static int limitIndex = 1;
 
@@ -37,6 +38,7 @@ public final class Config {
         goalBar = bool(p, "goalBar", goalBar);
         topPayers = bool(p, "topPayers", topPayers);
         hideSmall = bool(p, "hideSmall", hideSmall);
+        history = bool(p, "history", history);
         goalIndex = index(p, "goalIndex", goalIndex, GOALS.length);
         limitIndex = index(p, "limitIndex", limitIndex, LIMITS.length);
     }
@@ -60,6 +62,7 @@ public final class Config {
         p.setProperty("goalBar", "" + goalBar);
         p.setProperty("topPayers", "" + topPayers);
         p.setProperty("hideSmall", "" + hideSmall);
+        p.setProperty("history", "" + history);
         p.setProperty("goalIndex", "" + goalIndex);
         p.setProperty("limitIndex", "" + limitIndex);
         try (Writer out = Files.newBufferedWriter(FILE)) {

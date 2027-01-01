@@ -31,6 +31,7 @@ public class CobraxMenu implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         Config.load();
+        History.load();
 
         KeyMapping open = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.cobraxmenu.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, KeyMapping.Category.MISC));
@@ -47,6 +48,9 @@ public class CobraxMenu implements ClientModInitializer {
             if (p == null) return true;
             if (!isDuplicate(p, overlay)) {
                 Earnings.add(p.player(), p.amount());
+                if (Config.history) {
+                    History.add(p.player(), p.amount());
+                }
                 if (Config.moneyAnimation && p.amount() >= MoneyParser.MINIMUM) {
                     MoneyAnimation.play(p);
                 }

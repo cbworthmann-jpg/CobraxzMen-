@@ -13,10 +13,10 @@ import java.util.Random;
 public final class MoneyAnimation {
     public static final double[] FROM = {1e6, 2.5e6, 5e6, 1e7, 2.5e7, 5e7, 1e8, 5e8, 1e9};
     public static final String[] RANGE = {"1M - 2.5M", "2.5M - 5M", "5M - 10M", "10M - 25M", "25M - 50M",
-            "50M - 100M", "100M - 500M", "500M - 1B", "ab 1B"};
+            "50M - 100M", "100M - 500M", "500M - 1B", "1B+"};
     private static final long[] DURATION = {3500, 4000, 4500, 5000, 5500, 6000, 7000, 8000, 10000};
-    private static final String[] TITLE = {"Geld erhalten!", "NICE!", "FETTE ZAHLUNG!", "MEGA!!", "JACKPOT!!!",
-            "UNGLAUBLICH!", "100M CLUB!", "HALBE MILLIARDE!", "MILLIARDÄR!!!"};
+    private static final String[] TITLE = {"Money received!", "NICE!", "HUGE PAYMENT!", "MEGA!!", "JACKPOT!!!",
+            "INSANE!", "100M CLUB!", "HALF A BILLION!", "BILLIONAIRE!!!"};
     private static final int[] COLOR = {0x55FF55, 0xFFD700, 0x55FFFF, 0xFF55FF, 0xFFAA00,
             0xFF5555, 0x55FFFF, 0xFFD700, 0xFFD700};
     private static final int[] CONFETTI = {0xFF5555, 0x55FF55, 0x5599FF, 0xFFFF55, 0xFF55FF, 0x55FFFF};
@@ -140,7 +140,7 @@ public final class MoneyAnimation {
         float y = h * 0.30f;
         drawBig(g, font, TITLE[tier], x, y - size * 7 - 6, 1.5f + tier * 0.2f, (alpha << 24) | color);
         drawBig(g, font, payment.text(), x, y, size, (alpha << 24) | color);
-        drawBig(g, font, "von " + payment.player(), x, y + size * 8, 2f, (alpha << 24) | 0xFFFFFF);
+        drawBig(g, font, "from " + payment.player(), x, y + size * 8, 2f, (alpha << 24) | 0xFFFFFF);
     }
 
     private static void burst(GuiGraphics g, Random random, float cx, float cy, float t, int alpha,

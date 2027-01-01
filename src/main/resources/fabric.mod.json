@@ -3,7 +3,7 @@
   "id": "cobraxmenu",
   "version": "1.0.0",
   "name": "Cobrax Menu",
-  "description": "Menue mit An/Aus-Knoepfen und Geld-Funktionen fuer DonutSMP",
+  "description": "Toggle menu with money features for DonutSMP",
   "environment": "client",
   "entrypoints": { "client": ["de.cobrax.menu.CobraxMenu"] },
   "depends": {

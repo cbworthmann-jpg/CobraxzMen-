@@ -17,14 +17,14 @@ public final class Hud {
         int right = g.guiWidth() - 6;
 
         if (Config.counter) {
-            text(g, font, "Verdient: §a" + Earnings.format(Earnings.total()), right, y);
+            text(g, font, "Earned: §a" + Earnings.format(Earnings.total()), right, y);
             y += 14;
         }
 
         if (Config.goalBar) {
             long goal = Config.GOALS[Config.goalIndex];
             double progress = Math.min(1, Earnings.total() / goal);
-            text(g, font, "Ziel: " + Earnings.format(Earnings.total()) + " / " + Earnings.format(goal), right, y);
+            text(g, font, "Goal: " + Earnings.format(Earnings.total()) + " / " + Earnings.format(goal), right, y);
             y += 11;
             g.fill(right - WIDTH, y, right, y + 6, 0x90000000);
             g.fill(right - WIDTH, y, right - WIDTH + (int) (WIDTH * progress), y + 6, progress >= 1 ? 0xFFFFD700 : 0xFF55FF55);
@@ -32,7 +32,7 @@ public final class Hud {
         }
 
         if (Config.topPayers && !Earnings.top3().isEmpty()) {
-            text(g, font, "§6Top-Zahler", right, y);
+            text(g, font, "§6Top Donors", right, y);
             y += 11;
             int place = 1;
             for (var entry : Earnings.top3()) {
