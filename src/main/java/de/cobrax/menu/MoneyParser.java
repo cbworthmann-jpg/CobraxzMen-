@@ -8,17 +8,18 @@ public final class MoneyParser {
 
     // Vor dem Namen ist nur ein Rang erlaubt, sonst koennte man die Animation per Chat faelschen.
     // Das $ ist freiwillig, Gross- und Kleinschreibung ist egal.
+    // Vor dem Namen: Kopf-Bild ("[Name head]"), Raenge in [] und Symbole. Normaler Text ist nicht erlaubt.
     private static final String NAME =
-            "^(?:(?:\\[[^\\]:]{1,20}\\]|\\+)\\s*)?(\\.?[A-Za-z0-9_]{1,16}) ";
+            "^(?:\\[[^\\]]{0,80}\\]|[^A-Za-z0-9_.:\\[\\]<>])*(\\.?[A-Za-z0-9_]{1,16})\\s+";
     private static final String AMOUNT =
-            "\\$?\\s?([0-9](?:[0-9.,]*[0-9])?)\\s?([KMBT])?\\s?\\$?(?![A-Za-z0-9])";
+            "\\$?\\s*([0-9](?:[0-9.,]*[0-9])?)\\s?([KMBT])?\\s?\\$?(?![A-Za-z0-9])";
 
     // Englisch: "Steve paid you $2M"
     private static final Pattern ENGLISH = Pattern.compile(
-            NAME + "(?:has )?paid you " + AMOUNT, Pattern.CASE_INSENSITIVE);
+            NAME + "(?:has )?paid you\\s+" + AMOUNT, Pattern.CASE_INSENSITIVE);
     // Deutsch: "Steve hat dir $2M gezahlt"
     private static final Pattern GERMAN = Pattern.compile(
-            NAME + "hat dir " + AMOUNT + " (?:gezahlt|bezahlt|geschickt|gesendet|\u00fcberwiesen)",
+            NAME + "hat\\s+dir\\s+" + AMOUNT + "\\s+(?:gezahlt|bezahlt|geschickt|gesendet|\u00fcberwiesen)",
             Pattern.CASE_INSENSITIVE);
 
     public record Payment(String player, double amount, String text) {}

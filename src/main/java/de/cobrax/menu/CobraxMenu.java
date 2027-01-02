@@ -6,9 +6,15 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardOpenOption;
+import java.util.Locale;
 
 public class CobraxMenu implements ClientModInitializer {
     private MoneyParser.Payment last;
@@ -28,6 +34,18 @@ public class CobraxMenu implements ClientModInitializer {
         return false;
     }
 
+    // Zur Fehlersuche: nicht erkannte Zahlungszeilen in config/cobraxmenu-debug.txt schreiben
+    private static void logUnknown(String line) {
+        String lower = line.toLowerCase(Locale.ROOT);
+        if (!lower.contains("gezahlt") && !lower.contains("paid you")) return;
+        try {
+            Files.writeString(FabricLoader.getInstance().getConfigDir().resolve("cobraxmenu-debug.txt"),
+                    line + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        } catch (IOException e) {
+            System.err.println("Cobrax Menu: " + e.getMessage());
+        }
+    }
+
     @Override
     public void onInitializeClient() {
         Config.load();
@@ -45,7 +63,10 @@ public class CobraxMenu implements ClientModInitializer {
         // ALLOW_GAME sieht jede Server-Nachricht, auch die, die danach ausgeblendet wird
         ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> {
             MoneyParser.Payment p = MoneyParser.parse(message.getString());
-            if (p == null) return true;
+            if (p == null) {
+                logUnknown(message.getString());
+                return true;
+            }
             if (!isDuplicate(p, overlay)) {
                 Earnings.add(p.player(), p.amount());
                 if (Config.history) {
